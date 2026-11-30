@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Elevator Control Simulator</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="simulator-layout">
+    <!-- Left / Visual Shaft & Door View -->
+    <section class="visual-bay" aria-label="Elevator Visual Display">
+      <header class="digital-header">
+        <div class="indicator-box">
+          <span class="indicator-label">FLOOR</span>
+          <div class="floor-readout">
+            <span id="direction-arrow" class="direction-arrow">•</span>
+            <span id="floor-number" class="floor-number">G</span>
+          </div>
+        </div>
+
+        <div class="indicator-box">
+          <span class="indicator-label">DOORS</span>
+          <span id="door-status-badge" class="door-badge closed">CLOSED</span>
+        </div>
+
+        <div class="indicator-box">
+          <span class="indicator-label">MODE</span>
+          <span id="mode-badge" class="mode-badge normal">NORMAL</span>
+        </div>
+      </header>
+
+      <!-- Simulated Elevator Doors -->
+      <div class="door-frame">
+        <div class="cabin-interior">
+          <p class="cabin-floor-label">LEVEL <span id="interior-floor-label">G</span></p>
+          <p class="telemetry-line" id="telemetry-text">0.00 m | 0.00 m/s | Brake: ON</p>
+        </div>
+        <div id="door-left" class="elevator-door left"></div>
+        <div id="door-right" class="elevator-door right"></div>
+      </div>
+
+      <!-- Queue & Event Log -->
+      <div class="queue-panel">
+        <div class="queue-header">
+          <strong>Dispatch Queue (FIFO + En-Route Stops)</strong>
+          <span id="active-target-label">Idle</span>
+        </div>
+        <div id="queue-chips" class="queue-chips">
+          <span class="empty-queue">No pending requests</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Right / Primary Focus: Control Button Panel -->
+    <section class="control-panel" aria-label="Elevator Control Panel">
+      <h1 class="panel-title">ELEVATOR CONTROLS</h1>
+
+      <!-- Floor Number Buttons -->
+      <div class="button-section">
+        <span class="section-label">SELECT FLOOR</span>
+        <div id="floor-buttons-grid" class="floor-grid">
+          <!-- Populated dynamically from Motor Config -->
+        </div>
+      </div>
+
+      <!-- Door Control Buttons -->
+      <div class="button-section">
+        <span class="section-label">DOOR CONTROLS</span>
+        <div class="door-buttons-row">
+          <button id="btn-door-open" class="ctrl-btn action-btn" type="button">
+            ◀|▶ OPEN
+          </button>
+          <button id="btn-door-close" class="ctrl-btn action-btn" type="button">
+            ▶|◀ CLOSE
+          </button>
+        </div>
+      </div>
+
+      <!-- Emergency Stop & Recovery -->
+      <div class="button-section emergency-section">
+        <button id="btn-estop" class="estop-btn" type="button">
+          EMERGENCY STOP
+        </button>
+        <div class="recovery-row">
+          <button id="btn-reset-estop" class="ctrl-btn secondary-btn" type="button" disabled>
+            Reset E-Stop
+          </button>
+          <button id="btn-clear-fault" class="ctrl-btn secondary-btn" type="button" disabled>
+            Clear Fault
+          </button>
+        </div>
+      </div>
+
+      <!-- Simulation Test Triggers (Obstruction / Fault / Mode) -->
+      <details class="sim-tools">
+        <summary>Hardware Fault &amp; Sensor Simulators</summary>
+        <div class="sim-tools-grid">
+          <button id="btn-sim-obstruct" class="ctrl-btn tool-btn" type="button">
+            Obstruct Door Beam
+          </button>
+          <button id="btn-sim-fault" class="ctrl-btn tool-btn" type="button">
+            Trigger Motor Fault
+          </button>
+          <button id="btn-toggle-maint" class="ctrl-btn tool-btn" type="button">
+            Toggle Maintenance
+          </button>
+        </div>
+      </details>
+
+      <div id="status-banner" class="status-banner" role="status">
+        System Ready.
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
